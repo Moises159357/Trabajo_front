@@ -30,6 +30,19 @@ import { TratamientoActualizarcomponent } from './components/tratamientocomponen
 import { TratamientoInsertarcomponent } from './components/tratamientocomponent/tratamiento-insertarcomponent/tratamiento-insertarcomponent';
 import { ReporteIntervencionescomponent } from './components/reportescomponent/reporte-intervencionescomponent/reporte-intervencionescomponent';
 import { ReporteTratamientoscomponent } from './components/reportescomponent/reporte-tratamientoscomponent/reporte-tratamientoscomponent';
+import { Recetascomponent } from './components/recetascomponent/recetascomponent';
+import { Rlistarcomponent } from './components/recetascomponent/rlistarcomponent/rlistarcomponent';
+import { Rinsertarcomponent } from './components/recetascomponent/rinsertarcomponent/rinsertarcomponent';
+import { Ractualizarcomponent } from './components/recetascomponent/ractualizarcomponent/ractualizarcomponent';
+import { Lentescomponent } from './components/lentescomponent/lentescomponent';
+import { Llistarcomponent } from './components/lentescomponent/llistarcomponent/llistarcomponent';
+import { Linsertarcomponent } from './components/lentescomponent/linsertarcomponent/linsertarcomponent';
+import { Lactualizarcomponent } from './components/lentescomponent/lactualizarcomponent/lactualizarcomponent';
+import { Detallescomponent } from './components/detallescomponent/detallescomponent';
+import { Dlistarcomponent } from './components/detallescomponent/dlistarcomponent/dlistarcomponent';
+import { Dinsertarcomponent } from './components/detallescomponent/dinsertarcomponent/dinsertarcomponent';
+import { Dactualizarcomponent } from './components/detallescomponent/dactualizarcomponent/dactualizarcomponent';
+import { ReporteDetallescomponent } from './components/reportescomponent/reporte-detallescomponent/reporte-detallescomponent';
 
 export const routes: Routes = [
   { path: 'login', component: Logincomponent },
@@ -152,6 +165,10 @@ export const routes: Routes = [
         path: 'productos',
         component: ProductoListarcomponent,
       },
+      {
+        path: 'chat',
+        component: ChatComponent,
+      },
     ],
   },
 
@@ -178,6 +195,39 @@ export const routes: Routes = [
       },
     ],
   },
+
+  {
+    path: 'recetas',
+    component: Recetascomponent,
+    children: [
+      { path: '', redirectTo: 'listar', pathMatch: 'full' },
+      { path: 'listar', component: Rlistarcomponent },
+      { path: 'insertar', component: Rinsertarcomponent },
+      { path: 'editar/:id', component: Ractualizarcomponent },
+    ],
+  },
+  {
+    path: 'lentes',
+    component: Lentescomponent,
+    children: [
+      { path: '', redirectTo: 'listar', pathMatch: 'full' },
+      { path: 'listar', component: Llistarcomponent },
+      { path: 'insertar', component: Linsertarcomponent },
+      { path: 'editar/:id', component: Lactualizarcomponent },
+    ],
+  },
+
+  {
+    path: 'detalles',
+    component: Detallescomponent,
+    children: [
+      { path: '', redirectTo: 'listar', pathMatch: 'full' },
+      { path: 'listar', component: Dlistarcomponent },
+      { path: 'insertar', component: Dinsertarcomponent },
+      { path: 'editar/:id', component: Dactualizarcomponent },
+    ],
+  },
+
   {
     path: 'reportes',
 
@@ -206,6 +256,10 @@ export const routes: Routes = [
         path: 'reportetratamientos',
 
         component: ReporteTratamientoscomponent,
+      },
+      {
+        path: 'reportedetalles',
+        component: ReporteDetallescomponent
       },
       {
         path: 'chat',
