@@ -199,6 +199,7 @@ export const routes: Routes = [
   {
     path: 'recetas',
     component: Recetascomponent,
+    canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Rlistarcomponent },
@@ -209,6 +210,7 @@ export const routes: Routes = [
   {
     path: 'lentes',
     component: Lentescomponent,
+    canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Llistarcomponent },
@@ -220,6 +222,7 @@ export const routes: Routes = [
   {
     path: 'detalles',
     component: Detallescomponent,
+    canActivate: [authGuard],
     children: [
       { path: '', redirectTo: 'listar', pathMatch: 'full' },
       { path: 'listar', component: Dlistarcomponent },
@@ -232,6 +235,7 @@ export const routes: Routes = [
     path: 'reportes',
 
     component: Reportescomponent,
+    canActivate: [authGuard],
 
     children: [
       {

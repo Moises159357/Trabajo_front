@@ -14,10 +14,6 @@ export class Recetasservice {
     return this.http.get<RecetasDTO[]>(`${this.apiURL}/listar`);
   }
 
-  deleteReceta(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiURL}/${id}`);
-  }
-
   insertReceta(receta: RecetasDTO): Observable<RecetasDTO> {
     return this.http.post<RecetasDTO>(`${this.apiURL}/registrar`, receta);
   }

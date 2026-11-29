@@ -7,7 +7,7 @@ export const roleGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
   if (!auth.isAuthenticated()) {
-    return router.createUrlTree(['/login/OpticVision'], {
+    return router.createUrlTree(['/login'], {
       queryParams: { returnUrl: state.url },
     });
   }

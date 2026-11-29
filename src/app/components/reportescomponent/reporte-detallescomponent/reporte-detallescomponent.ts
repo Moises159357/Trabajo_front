@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChartData, ChartOptions } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
+import { timeout } from 'rxjs';
 import { Detalle } from '../../../models/detalle.model';
 import { RecetasDTO } from '../../../models/RecetasDTO';
 import { ReporteLenteDTO } from '../../../models/ReporteLenteDTO';
@@ -46,6 +48,7 @@ export class ReporteDetallescomponent implements OnInit {
   constructor(
     private readonly detallesService: DetallesService,
     private readonly recetasService: Recetasservice,
+    private readonly cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -55,7 +58,7 @@ export class ReporteDetallescomponent implements OnInit {
   }
 
   private cargarDetalles(): void {
-    this.detallesService.listar().subscribe({
+    this.detallesService.listar().pipe(timeout(15000)).subscribe({
       next: (detalles) => {
         this.detalles = detalles;
         const conteoPorHistorial = new Map<number, number>();
@@ -79,18 +82,20 @@ export class ReporteDetallescomponent implements OnInit {
         };
         this.cargandoDetalles = false;
         this.actualizarReporteRecetas();
+        this.cdr.detectChanges();
       },
       error: (error: unknown) => {
         console.error('Error al cargar reporte de detalles:', error);
-        this.errorDetalles = 'No se pudo cargar el reporte de detalles.';
+        this.errorDetalles = this.mensajeError(error, 'detalles');
         this.cargandoDetalles = false;
         this.actualizarReporteRecetas();
+        this.cdr.detectChanges();
       },
     });
   }
 
   private cargarLentesMasUsados(): void {
-    this.detallesService.lentesMasUsados().subscribe({
+    this.detallesService.lentesMasUsados().pipe(timeout(15000)).subscribe({
       next: (lentes) => {
         this.lentes = lentes;
         this.chartDataLentes = {
@@ -104,25 +109,29 @@ export class ReporteDetallescomponent implements OnInit {
           ],
         };
         this.cargandoLentes = false;
+        this.cdr.detectChanges();
       },
       error: (error: unknown) => {
         console.error('Error al cargar reporte de lentes más usados:', error);
-        this.errorLentes = 'No se pudo cargar el reporte de lentes más usados.';
+        this.errorLentes = this.mensajeError(error, 'lentes más usados');
         this.cargandoLentes = false;
+        this.cdr.detectChanges();
       },
     });
   }
 
   private cargarRecetas(): void {
-    this.recetasService.getListRecetas().subscribe({
+    this.recetasService.getListRecetas().pipe(timeout(15000)).subscribe({
       next: (recetas) => {
         this.recetasBase = recetas;
         this.actualizarReporteRecetas();
+        this.cdr.detectChanges();
       },
       error: (error: unknown) => {
         console.error('Error al cargar reporte de recetas:', error);
-        this.errorRecetas = 'No se pudo cargar el reporte de recetas.';
+        this.errorRecetas = this.mensajeError(error, 'recetas');
         this.cargandoRecetas = false;
+        this.cdr.detectChanges();
       },
     });
   }
@@ -163,5 +172,26 @@ export class ReporteDetallescomponent implements OnInit {
       ],
     };
     this.cargandoRecetas = false;
+    this.cdr.detectChanges();
+  }
+
+  private mensajeError(error: unknown, recurso: string): string {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 401 || error.status === 403) {
+        return `No tienes autorización para consultar ${recurso}. Inicia sesión nuevamente.`;
+      }
+      if (error.status === 0) {
+        return `No se pudo conectar con el backend al cargar ${recurso}. Verifica que esté iniciado en http://localhost:8080.`;
+      }
+      if (error.status === 404) {
+        return `El endpoint de ${recurso} no fue encontrado.`;
+      }
+    }
+
+    if (error instanceof Error && error.name === 'TimeoutError') {
+      return `La consulta de ${recurso} tardó demasiado y fue cancelada.`;
+    }
+
+    return `No se pudo cargar el reporte de ${recurso}.`;
   }
 }

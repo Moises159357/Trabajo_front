@@ -68,6 +68,10 @@ export class Ractualizarcomponent implements OnInit {
       this.mensaje = 'Seleccione fechas válidas y complete los demás campos.';
       return;
     }
+    if (fechaFin < fechaInicio) {
+      this.mensaje = 'La fecha de fin no puede ser anterior a la fecha de inicio.';
+      return;
+    }
     const receta: RecetasDTO = {
       idReceta: this.idReceta,
       fechaInicio,

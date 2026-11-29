@@ -35,6 +35,10 @@ export class Rinsertarcomponent {
       this.mensaje = 'Seleccione fechas válidas y complete los demás campos.';
       return;
     }
+    if (fechaFin < fechaInicio) {
+      this.mensaje = 'La fecha de fin no puede ser anterior a la fecha de inicio.';
+      return;
+    }
     const receta: RecetasDTO = {
       idReceta: 0,
       fechaInicio,
