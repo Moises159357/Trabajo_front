@@ -1,0 +1,337 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  color: #1e293b;
+  font-family: 'Inter', 'Roboto', sans-serif;
+}
+
+/* Barra superior con botón Iniciar Sesión a la derecha */
+.navbar-optic {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-box {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #008b8b;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  color: #2e8b57;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.btn-iniciar-sesion {
+  background-color: #008b8b;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-iniciar-sesion:hover {
+  background-color: #2e8b57;
+  transform: translateY(-1px);
+}
+
+.page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 32px;
+}
+
+/* Sección superior dividida */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 36px;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 36px;
+}
+
+.hero-media {
+  border-radius: 14px;
+  overflow: hidden;
+  height: 320px;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kicker-cyan {
+  display: inline-block;
+  color: #008b8b;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.kicker-green {
+  display: inline-block;
+  color: #2e8b57;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.hero-content h1 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+
+.hero-lead {
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.pilares-lista {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  color: #334155;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.btn-primary-cyan {
+  display: inline-block;
+  background-color: #008b8b;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 11px 22px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary-cyan:hover {
+  background-color: #006f6f;
+}
+
+/* Franja institucional en Medical Cyan con tarjetas blancas */
+.banner-institucional {
+  background: linear-gradient(135deg, #008b8b 0%, #2e8b57 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  margin-bottom: 40px;
+}
+
+.banner-header {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.banner-header h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+.banner-header p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.5;
+}
+
+.mini-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mini-card {
+  background-color: #ffffff;
+  color: #1e293b;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.dot-cyan {
+  background-color: #008b8b;
+}
+
+.dot-green {
+  background-color: #2e8b57;
+}
+
+.dot-amber {
+  background-color: #ff8c00;
+}
+
+.mini-card h3 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  color: #0f172a;
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* Grilla de 4 imágenes en orden: proteccion, miopia, laser, cataratas */
+.section-heading {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.section-heading h2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.7rem;
+  color: #0f172a;
+  margin: 0;
+}
+
+.grid-cuatro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card-especialidad {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card-especialidad:hover {
+  transform: translateY(-3px);
+  border-color: #008b8b;
+}
+
+.card-foto {
+  height: 220px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.card-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-contenido {
+  padding: 20px;
+}
+
+.card-contenido h3 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.2rem;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.card-sub {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #008b8b;
+  margin-bottom: 10px;
+}
+
+.card-contenido p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+/* Pie */
+.pie-optic {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.back-link {
+  color: #008b8b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .hero-split,
+  .mini-highlights,
+  .grid-cuatro {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    height: 240px;
+  }
+}
