@@ -30,7 +30,7 @@
     </mat-menu>
     }
 
-    @if (esOftalmologo || esAdmin) {
+    @if (esPaciente || esAdmin) {
     <button mat-button [matMenuTriggerFor]="menuOftalmologo" class="nav-btn">Oftalmólogo</button>
     <mat-menu #menuOftalmologo="matMenu">
       <button mat-menu-item routerLink="/oftalmologo/listar">Listar</button>
