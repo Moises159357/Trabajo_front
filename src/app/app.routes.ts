@@ -43,10 +43,12 @@ import { Dlistarcomponent } from './components/detallescomponent/dlistarcomponen
 import { Dinsertarcomponent } from './components/detallescomponent/dinsertarcomponent/dinsertarcomponent';
 import { Dactualizarcomponent } from './components/detallescomponent/dactualizarcomponent/dactualizarcomponent';
 import { ReporteDetallescomponent } from './components/reportescomponent/reporte-detallescomponent/reporte-detallescomponent';
+import { Iniciocomponent } from './components/iniciocomponent/iniciocomponent';
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'bienvenida', pathMatch: 'full' },
+  { path: 'bienvenida', component: Iniciocomponent },
   { path: 'login', component: Logincomponent },
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'inicio', component: Homecomponent, canActivate: [authGuard] },
   {
     path: 'home',
@@ -267,5 +269,5 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: 'login' },
+  { path: '**', redirectTo: 'bienvenida' },
 ];

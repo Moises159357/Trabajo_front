@@ -1,0 +1,97 @@
+<header class="navbar-optic">
+  <div class="nav-inner">
+    <a routerLink="/bienvenida" class="brand-box">
+      <span class="brand-name">OpticVision</span>
+      <span class="brand-tag">SALUD VISUAL</span>
+    </a>
+
+    <nav class="nav-right">
+      <a routerLink="/login" class="btn-iniciar-sesion">Iniciar Sesión</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrapper">
+  <!-- Bloque superior estilo split (sin botón repetido en el medio) -->
+  <section class="hero-split">
+    <div class="hero-media">
+      <img src="/visual.jpg" alt="Evaluación oftalmológica preventiva en OpticVision" />
+    </div>
+
+    <div class="hero-content">
+      <span class="kicker-cyan">OPTICVISION • SALUD VISUAL</span>
+      <h1>Cuidamos tu visión con precisión clínica</h1>
+      <p class="hero-lead">
+        Conoce cómo protegemos tus ojos, cómo abordamos la miopía, para qué sirve el láser
+        ocular y cómo tratamos las cataratas.
+      </p>
+
+      <ul class="pilares-lista">
+        <li *ngFor="let pilar of pilaresClinicos">{{ pilar }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Franja destacada en color institucional con tarjetas blancas -->
+  <section class="banner-institucional">
+    <div class="banner-header">
+      <h2>Atención oftalmológica especializada</h2>
+      <p>
+        Información clara y acompañamiento profesional en cada etapa de tu cuidado visual,
+        con acceso rápido a tu portal desde Iniciar Sesión.
+      </p>
+    </div>
+
+    <div class="mini-highlights">
+      <div class="mini-card">
+        <span class="dot dot-cyan"></span>
+        <div>
+          <h3>Diagnóstico preciso</h3>
+          <p>Exámenes visuales orientados a detectar cambios refractivos y oculares a tiempo.</p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <span class="dot dot-green"></span>
+        <div>
+          <h3>Prevención continua</h3>
+          <p>Hábitos y controles periódicos para proteger tus ojos en el día a día.</p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <span class="dot dot-amber"></span>
+        <div>
+          <h3>Tratamientos a medida</h3>
+          <p>Opciones clínicas y quirúrgicas explicadas con claridad para cada paciente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 tarjetas principales en orden: proteccion, miopia, laser, cataratas -->
+  <section class="especialidades-section">
+    <div class="section-heading">
+      <span class="kicker-green">PROCESOS Y TRATAMIENTOS</span>
+      <h2>Nuestras áreas de atención visual</h2>
+    </div>
+
+    <div class="grid-cuatro">
+      <article class="card-especialidad" *ngFor="let proc of procedimientos">
+        <div class="card-foto">
+          <img [src]="proc.imagen" [alt]="proc.alt" />
+        </div>
+        <div class="card-contenido">
+          <h3>{{ proc.titulo }}</h3>
+          <span class="card-sub">{{ proc.subtitulo }}</span>
+          <p>{{ proc.descripcion }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="pie-optic">
+    <span>OpticVision — Salud Visual</span>
+    <!-- <a routerLink="/login" class="back-link">&larr; Volver a Inicio</a> -->
+  </footer>
+</main>
